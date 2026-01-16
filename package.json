@@ -1,0 +1,44 @@
+{
+    "name": "vite-plugin-env-sync",
+    "version": "1.0.0",
+    "description": "Vite plugin to automatically sync .env keys to .env.example",
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs",
+            "types": "./dist/index.d.ts"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsup src/index.ts --format esm,cjs --dts",
+        "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
+        "prepare": "bun run build",
+        "prepublishOnly": "bun run build"
+    },
+    "keywords": [
+        "vite",
+        "vite-plugin",
+        "env",
+        "dotenv",
+        "environment",
+        "sync"
+    ],
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+        "@types/node": "^25.0.9",
+        "tsup": "^8.0.0",
+        "typescript": "^5.0.0",
+        "vite": "^5.0.0"
+    },
+    "peerDependencies": {
+        "vite": ">=4.0.0"
+    }
+}
